@@ -35,7 +35,7 @@ from datetime import timedelta
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
-from metricas.models import DeviceLatencyHistory  # Ajusta según tu app
+from metricas.models import DeviceLatencyHistory
 
 
 class Command(BaseCommand):
