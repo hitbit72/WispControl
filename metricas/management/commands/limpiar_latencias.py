@@ -13,8 +13,17 @@
        
 Uso manual:
 
-    uv run manage.py limpiar_latencias --dias 120 --lote 5000
-    python manage.py limpiar_latencias --dias 120 --lote 5000
+    Ejecución con valores por defecto (120 días, lotes de 5000):
+        uv run manage.py limpiar_latencias
+        python manage.py limpiar_latencias
+
+    Personalizar retención y tamaño de lote:
+        uv run manage.py limpiar_latencias --dias 90 --lote 2000
+        python manage.py limpiar_latencias --dias 90 --lote 2000
+
+    Probar antes de borrar (--dry-run):
+        uv run manage.py limpiar_latencias --dias 120 --lote 5000 --dry-run
+        python manage.py limpiar_latencias --dias 120 --dry-run
 
 """
 
