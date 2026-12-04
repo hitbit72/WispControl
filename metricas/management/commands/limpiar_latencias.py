@@ -7,8 +7,10 @@
     Para ejecutarse cada minuto, planificar una tarea con el planificador del
     SO o el worker de fondo del proyecto.
 
-    Ejemplo de crontab (cada 10 minutos):
-       */10 * * * * cd /ruta/wisp_portal && uv run manage.py limpiar_latencias >> /var/log/wispcontrol/metricas.log 2>&1
+    Automatización con cron:
+        Puedes programarlo a diario en horas de bajo tráfico de red
+        Ejemplo de crontab (a las 3 AM todos los días):
+            0 3 * * * cd /ruta/wisp_portal && uv run manage.py limpiar_latencias >> /var/log/wispcontrol/metricas.log 2>&1
 
        
 Uso manual:
