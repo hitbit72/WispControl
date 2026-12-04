@@ -10,7 +10,7 @@
     Automatización con cron:
         Puedes programarlo a diario en horas de bajo tráfico de red
         Ejemplo de crontab (a las 3 AM todos los días):
-            0 3 * * * cd /ruta/wisp_portal && uv run manage.py limpiar_latencias >> /var/log/wispcontrol/metricas.log 2>&1
+            0 3 * * * cd /ruta/wisp_portal && uv run manage.py limpiar_latencias >> /var/log/wispcontrol/limpiar_latencias.log 2>&1
 
        
 Uso manual:
@@ -85,8 +85,7 @@ class Command(BaseCommand):
             total_candidatos = qs_antiguos.count()
             self.stdout.write(
                 self.style.WARNING(
-                    f'[DRY-RUN] Se eliminarían {total_candidatos} registros '
-                    f'anteriores a {fecha_limite.isoformat()}.'
+                    f'[{timezone.localtime():%d/%m/%Y %H:%M:%S}] [DRY-RUN] Se eliminarían {total_candidatos} registros anteriores a {fecha_limite.isoformat()}.'
                 )
             )
             return
