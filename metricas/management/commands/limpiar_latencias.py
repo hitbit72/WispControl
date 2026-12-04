@@ -9,9 +9,12 @@
 
     Automatización con cron:
         Puedes programarlo a diario en horas de bajo tráfico de red
+
         Ejemplo de crontab (a las 3 AM todos los días):
             0 3 * * * cd /ruta/wisp_portal && uv run manage.py limpiar_latencias >> /var/log/wispcontrol/limpiar_latencias.log 2>&1
 
+        Ejemplo de cron (los dias 1 y 15 a las 3 am de cada mes):
+            0 3 1,15 * * cd /ruta/wisp_portal && uv run manage.py limpiar_latencias >> /var/log/wispcontrol/limpiar_latencias.log 2>&1
        
 Uso manual:
 
