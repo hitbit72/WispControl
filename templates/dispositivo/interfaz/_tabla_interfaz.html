@@ -27,7 +27,8 @@
             <td>{{ interfaz.get_tipo_display }}</td>
             <td>
                 <span class="badge
-                    {% if interfaz.estado == 'up' %}bg-success
+                    {% if dispositivo.estado == 'inactivo' %}bg-danger
+                    {% elif interfaz.estado == 'up' %}bg-success
                     {% elif interfaz.estado == 'down' %}bg-danger
                     {% else %}bg-secondary{% endif %}">
                     {{ interfaz.get_estado_display }}
