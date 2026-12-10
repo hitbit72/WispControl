@@ -114,9 +114,11 @@ def guardar_puertos(dispositivo, guardar_historico=True, **datos):
 
         if interfaz:
             # Actualizamos el estado del puerto si es necesario
-            if interfaz.estado != puerto["estado"]:
+            velocidad = puerto.get("speed", 0)
+            if interfaz.estado != puerto["estado"] or interfaz.velocidad_mbps != velocidad:
                 interfaz.estado = puerto["estado"]
-                interfaz.save(update_fields=['estado'])
+                interfaz.velocidad_mbps = velocidad
+                interfaz.save(update_fields=['estado', 'velocidad_mbps'])
 
             if guardar_historico:
                 # guardamos las metrcias históricas solo de dispositivos MAIN y MKT, 
