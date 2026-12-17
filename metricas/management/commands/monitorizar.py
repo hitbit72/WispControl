@@ -23,9 +23,6 @@ Uso manual:
     -- para fgiltrar por tipo de consulta y rol:
     python manage.py monitorizar --zona general puertos --rol main
 
-Si quieres confirmar qué hay realmente en esa columna:
-    uv run manage.py shell -c "from dispositivos.models import Dispositivo; [print(d.nombre, repr(d.snmp_community)) for d in Dispositivo.objects.all()]"
-
 """
 
 from django.core.management.base import BaseCommand
