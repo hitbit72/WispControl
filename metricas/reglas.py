@@ -107,6 +107,13 @@ def evaluar(dispositivo, metrica, metrica_anterior, historico, historico_anterio
 
                 reglas.append({'regla': regla_tipo, 'titulo': titulo, 'texto': texto})
 
+            elif port_anterior and iface.estado == 'up':    # Cambio de velocidad del puerto
+                if iface.velocidad_mbps != port_anterior['speed']:
+                    regla_tipo = 'puerto_caido'
+                    titulo = f'Error en Interface {dispositivo.ip_gestion}'
+                    texto = f'{dispositivo.nombre}. Cambio de velocidad: {iface.nombre}: {iface.velocidad_mbps} Mbps (antes {port_anterior["speed"]} Mbps)'
+                    reglas.append({'regla': regla_tipo, 'titulo': titulo, 'texto': texto})
+
             """
             if port_anterior and port_anterior['estado'] != iface.estado:
                 if iface.estado == 'down': # O comparando con port_anterior['estado'] == 'up' dependiendo de la lógica de cambio
