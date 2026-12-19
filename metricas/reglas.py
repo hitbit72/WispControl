@@ -100,12 +100,12 @@ def evaluar(dispositivo, metrica, metrica_anterior, historico, historico_anterio
                     regla_tipo = 'puerto_caido'
                     titulo = f'Interface caido {dispositivo.ip_gestion}'
                     texto = f'{dispositivo.nombre}. Interfaz desconectado: {iface.nombre}'
-                else:   # comparando con port_anterior['estado'] == 'down'
+                    reglas.append({'regla': regla_tipo, 'titulo': titulo, 'texto': texto})
+                elif iface.estado == 'up':   # comparando con port_anterior['estado'] == 'down'
                     regla_tipo = 'puerto_recuperado'
                     titulo = f'Interface recuperado {dispositivo.ip_gestion}'
                     texto = f'{dispositivo.nombre}. Interfaz conectado: {iface.nombre}'
-
-                reglas.append({'regla': regla_tipo, 'titulo': titulo, 'texto': texto})
+                    reglas.append({'regla': regla_tipo, 'titulo': titulo, 'texto': texto})
 
             elif port_anterior and iface.estado == 'up':    # Cambio de velocidad del puerto
                 if iface.velocidad_mbps != port_anterior['speed']:
