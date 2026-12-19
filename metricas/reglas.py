@@ -94,7 +94,20 @@ def evaluar(dispositivo, metrica, metrica_anterior, historico, historico_anterio
         for iface in interfaces:
             # Usamos .get() para evitar un KeyError si el nombre de la interfaz no existía previamente
             port_anterior = nPuerto.get(iface.nombre)
-            
+
+            if port_anterior and port_anterior['estado'] != iface.estado:
+                if iface.estado == 'down': # comparando con port_anterior['estado'] == 'up'
+                    regla_tipo = 'puerto_caido'
+                    titulo = f'Interface caido {dispositivo.ip_gestion}'
+                    texto = f'{dispositivo.nombre}. Interfaz desconectado: {iface.nombre}'
+                else:   # comparando con port_anterior['estado'] == 'down'
+                    regla_tipo = 'puerto_recuperado'
+                    titulo = f'Interface recuperado {dispositivo.ip_gestion}'
+                    texto = f'{dispositivo.nombre}. Interfaz conectado: {iface.nombre}'
+
+                reglas.append({'regla': regla_tipo, 'titulo': titulo, 'texto': texto})
+
+            """
             if port_anterior and port_anterior['estado'] != iface.estado:
                 if iface.estado == 'down': # O comparando con port_anterior['estado'] == 'up' dependiendo de la lógica de cambio
                     regla_tipo = 'puerto_caido'
@@ -113,6 +126,7 @@ def evaluar(dispositivo, metrica, metrica_anterior, historico, historico_anterio
                     titulo = f'Error en Interface {dispositivo.ip_gestion}'
                     texto = f'{dispositivo.nombre}. Cambio de velocidad: {iface.nombre}: {iface.velocidad_mbps} Mbps (antes {port_anterior["speed"]} Mbps)'
                     reglas.append({'regla': regla_tipo, 'titulo': titulo, 'texto': texto})
+            """
 
             
     if dispositivo.tipo.clave in reglas_ap:
