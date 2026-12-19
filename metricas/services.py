@@ -367,6 +367,13 @@ def guarda_estaciones_onu(dispositivo, guardar_historico=True, **datos):
             # IP capturado
             _IP = onu.get("ip", "")
 
+            # Actualizamos la IP de gestión de la ONU si es necesario
+            if _IP != "" and estacion_dev.ip_gestion != _IP:
+                estacion_dev.ip_gestion = _IP
+                estacion_dev.save(update_fields=['ip_gestion'])
+                print(f'IP ONU actualizada {estacion_dev.nombre}: {_IP}')
+
+
             # Puerto optico que conecta la ONU con la OLT
             interfaz = Interfaz.objects.filter(
                 dispositivo=estacion_dev,
