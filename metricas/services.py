@@ -370,7 +370,8 @@ def guarda_estaciones_onu(dispositivo, guardar_historico=True, **datos):
             # Actualizamos la IP de gestión de la ONU si es necesario
             if _IP != "" and estacion_dev.ip_gestion != _IP:
                 estacion_dev.ip_gestion = _IP
-                estacion_dev.save(update_fields=['ip_gestion'])
+                estacion_dev.ip_publica = _IP
+                estacion_dev.save(update_fields=['ip_gestion', 'ip_publica'])
                 print(f'IP ONU actualizada {estacion_dev.nombre}: {_IP}')
 
 
