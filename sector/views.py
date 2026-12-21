@@ -1,6 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import SectorForm
@@ -12,7 +12,25 @@ MODULO = 'sector'
 @login_required
 def lista_sectores(request):
     """Listado de sectores con búsqueda HTMX y paginación."""
-    sectores = Sector.objects.all()
+    #sectores = Sector.objects.all()
+
+    sectores = (
+        Sector.objects.select_related("poblacion")
+        .annotate(
+            total_dispositivos=Count("dispositivos", distinct=True),
+            dispositivos_inactivos=Count(
+                "dispositivos",
+                filter=Q(dispositivos__estado=Dispositivo.Estado.INACTIVO),
+                distinct=True,
+            ),
+            total_clientes=Count(
+                "dispositivos",
+                filter=Q(dispositivos__rol=Dispositivo.Rol.STATION),
+                distinct=True
+                ),
+        )
+        .order_by("nombre")
+    )
 
     busqueda = request.GET.get('q', '').strip()
     if busqueda:

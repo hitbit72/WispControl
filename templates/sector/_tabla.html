@@ -6,7 +6,8 @@
             <th>Población</th>
             <th>Dirección</th>
             <th>Dispositivos</th>
-            <th>Routers</th>
+            <th>Inactivos</th>
+            <th>Clientes</th>
             <th></th>
         </tr>
     </thead>
@@ -14,16 +15,17 @@
         {% for sector in pagina %}
         <tr>
             <td><a href="{% url 'sectores:detalle' sector.pk %}">{{ sector.nombre }}</a></td>
-            <td>{{ sector.poblacion|default:"—" }}</td>
+            <td>{{ sector.poblacion.nombre|default:"—" }}</td>
             <td>{{ sector.direccion|default:"—" }}</td>
-            <td>{{ sector.dispositivos.count }}</td>
-            <td>{{ sector.routers_mikrotik.count }}</td>
+            <td>{{ sector.total_dispositivos }}</td>
+            <td>{{ sector.dispositivos_inactivos }}</td>
+            <td>{{ sector.total_clientes }}</td>
             <td class="text-end">
                 <a href="{% url 'sectores:editar' sector.pk %}?next={{ request.path }}" class="btn btn-sm btn-outline-primary">Editar</a>
             </td>
         </tr>
         {% empty %}
-        <tr><td colspan="6" class="text-center text-muted py-4">No se encontraron sectores.</td></tr>
+        <tr><td colspan="7" class="text-center text-muted py-4">No se encontraron sectores.</td></tr>
         {% endfor %}
     </tbody>
 </table>
