@@ -63,7 +63,7 @@ class DispositivoForm(BootstrapFormMixin, forms.ModelForm):
             'nombre', 'nombre_host', 'rol', 'tipo', 'marca', 'onu_ref', 'sector', 'cliente', 'frequency', 'center_frequency', 'modo_red',
             'ip_gestion', 'ip_publica', 'mac_address', 'password', 'firmware_version', 'snmp_community', 'escanear', 'alarma', 'modo_metrica', 
             'alarma_puerto', 'ping', 'alarma_ping', 'estado', 'fecha_instalacion', 'latitud', 'longitud', 'direccion', 
-            'zona_cobertura', 'atributos_extra', 'notas',
+            'zona_cobertura', 'log_file', 'atributos_extra', 'notas',
         ]
         widgets = {
             'password': forms.PasswordInput(render_value=True),

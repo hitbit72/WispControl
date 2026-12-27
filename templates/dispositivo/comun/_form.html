@@ -105,9 +105,13 @@
             <label class="form-label" for="{{ form.direccion.id_for_label }}">Dirección</label>
             {{ form.direccion }}
         </div>
-        <div class="col-6">
+        <div class="col-4">
             <label class="form-label" for="{{ form.firmware_version.id_for_label }}">Versión de firmware</label>
             {{ form.firmware_version }}
+        </div>
+        <div class="col-8">
+            <label class="form-label" for="{{ form.log_file.id_for_label }}">Archivo log</label>
+            {{ form.log_file }}
         </div>
         <div class="card h-100">
             <div class="card-body">

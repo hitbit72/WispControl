@@ -121,9 +121,11 @@ class Dispositivo(models.Model):
     longitud = models.DecimalField(max_digits=10, decimal_places=7, null=True, blank=True)
     direccion = models.CharField(max_length=255, null=True, blank=True)
     zona_cobertura = models.CharField(max_length=250, null=True, blank=True, verbose_name='Zona cobertura')
+    log_file = models.CharField(max_length=250, null=True, blank=True, verbose_name='Archivo log', help_text='Ruta al archivo de log del dispositivo, si aplica.')
 
     estado = models.CharField(max_length=40, choices=Estado.choices, default=Estado.ACTIVO)
     fecha_instalacion = models.DateField(null=True, blank=True)
+
 
     atributos_extra = models.JSONField(
         default=dict, blank=True, null=True,
