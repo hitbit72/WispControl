@@ -36,7 +36,6 @@
   </div>
 
   {% if metricas.temperature %}<p class="mb-1"><strong>Temperatura: </strong>{{ metricas.temperature|floatformat:"2" }}º</p>{% endif %}
-  {% if metricas.antena %}<p class="mb-1"><strong>Antena: </strong>{{ metricas.antena }}</p>{% endif %}
   
   {% if metricas.ssid %}
   <p class="mb-1"><strong>SSID: </strong>
@@ -53,6 +52,7 @@
   </p>
   {% endif %}
   {% if dispositivo.tipo.clave in dispositivos_antenas %}
+    {% if metricas.distancia %}<p class="mb-1"><strong>Distancia: </strong>{{ metricas.distancia }} m</p>{% endif %}
     <div class="row g-2 align-items-start mb-1">
       <div class="col-auto d-flex gap-1">
         <p class="mb-0"><strong>Señal: </strong>{% include "dispositivo/comun/_signal_tx.html" %}</p> ·

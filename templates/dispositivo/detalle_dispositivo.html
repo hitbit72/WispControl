@@ -45,6 +45,7 @@
                 <a href="http://{{ dispositivo.ip_gestion|default:"—" }}" target="_blank">{{ dispositivo.ip_gestion|default:"—" }}</a> · {{ dispositivo.get_modo_red_display }}</p>
                 {% if dispositivo.ip_publica %}<p class="mb-1"><strong>IP pública: </strong>{{ dispositivo.ip_publica }}</p>{% endif %}
                 <p class="mb-1"><strong>MAC: </strong>{{ dispositivo.mac_address|default:"—" }}</p>
+                {% if metricas.antena %}<p class="mb-1"><strong>Antena: </strong>{{ metricas.antena }}</p>{% endif %}
                 <p class="mb-3"><strong>Firmware: </strong>{{ dispositivo.firmware_version|default:"—" }}</p>
                 {% if dispositivo.estado == 'inactivo' and ping_fallo %}
                 <p class="bm-2">Última vez visto el {{ ping_fallo.timestamp }}<p>
